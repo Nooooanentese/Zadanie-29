@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formularz zamówienia pizzy</title>
+</head>
+<body>
+ 
+  <div class="box">
+    <h2>Zamów pizzę</h2>
+ 
+    <label>Rozmiar pizzy:</label>
+    <select id="rozmiar">
+      <option value="15">Mała – 15 zł</option>
+      <option value="25">Średnia – 25 zł</option>
+      <option value="35">Duża – 35 zł</option>
+    </select>
+ 
+    <label>Dodatki:</label>
+ 
+    <input type="checkbox" id="ser">
+    <label for="ser">Ser (+5 zł)</label>
+ 
+    <input type="checkbox" id="pieczarki">
+    <label for="pieczarki">Pieczarki (+4 zł)</label>
+ 
+    <input type="checkbox" id="szynka">
+    <label for="szynka">Szynka (+6 zł)</label>
+ 
+    <input type="checkbox" id="oliwki">
+    <label for="oliwki">Oliwki (+3 zł)</label>
+ 
+    <label>Ilość pizz:</label>
+    <input type="number" id="ilosc" min="1">
+ 
+    <label>Adres dostawy:</label>
+    <input type="text" id="adres">
+ 
+    <button onclick="zamow()">Zamów</button>
+ 
+    <div id="wynik"></div>
+  </div>
+ 
+  <script>
+    function zamow() {
+ 
+      var rozmiar = Number(document.getElementById("rozmiar").value);
+      var ilosc = Number(document.getElementById("ilosc").value);
+      var adres = document.getElementById("adres").value;
+ 
+      var cenaDodatkow = 0;
+      if (document.getElementById("ser").checked) {
+        cenaDodatkow += 5;
+      }
+ 
+      if (document.getElementById("pieczarki").checked) {
+        cenaDodatkow += 4;
+      }
+ 
+      if (document.getElementById("szynka").checked) {
+        cenaDodatkow += 6;
+      }
+ 
+      if (document.getElementById("oliwki").checked) {
+        cenaDodatkow += 3;
+      }
+      if (ilosc <= 0 || adres == "") {
+        document.getElementById("wynik").innerHTML =
+          "Błąd: wpisz poprawną ilość pizz i adres.";
+        
+        document.getElementById("wynik").className = "blad";
+        return;
+      }
+ 
+      var suma = (rozmiar + cenaDodatkow) * ilosc;
+ 
+      document.getElementById("wynik").innerHTML =
+        "Twoje zamówienie kosztuje " + suma +
+        " zł, dostarczymy je na adres: " + adres;
+ 
+      document.getElementById("wynik").className = "ok";
+    }
+  </script>
+ 
+</body>
+</html>
+ 
